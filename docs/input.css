@@ -10,6 +10,9 @@
 }
 
 @layer base {
+  p {
+    @apply text-pretty;
+  }
   a:focus-visible {
     @apply rounded-sm outline outline-2 outline-offset-4 outline-cobalt;
   }

@@ -3,7 +3,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        paper: "#fffaf0",
+        paper: "#ffffff",
         ink: "#191934",
         cobalt: "#4941ee",
         lilac: "#e4deff",
@@ -13,9 +13,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ['"DM Sans"', "sans-serif"],
-        serif: ['"DM Serif Display"', "Georgia", "serif"],
       },
-      boxShadow: { print: "7px 7px 0 #191934" },
     },
   },
 };

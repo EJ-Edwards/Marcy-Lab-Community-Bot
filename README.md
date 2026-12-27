@@ -2,6 +2,11 @@
 
 Discord bot with NetNaval and Tic-Tac-Toe.
 
+## Project website
+
+Open `docs/index.html` in a browser for the game commands, creator introduction,
+and credits. See the [website guide](docs/README.md) to edit the HTML and Tailwind styles.
+
 ## Run the bot
 
 Install dependencies with `pip install -r requirements.txt`, copy `.env.example`

@@ -9,25 +9,16 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "DM Serif Display";
-  src: url("./assets/dm-serif-display.ttf") format("truetype");
-  font-display: swap;
-}
-
 @layer base {
   a:focus-visible {
     @apply rounded-sm outline outline-2 outline-offset-4 outline-cobalt;
   }
   code {
-    @apply select-all whitespace-nowrap rounded bg-lilac/60 px-1.5 py-0.5 text-[0.94em] font-semibold;
+    @apply select-all whitespace-nowrap rounded bg-lilac/60 px-1.5 py-0.5 font-sans text-[0.94em] font-semibold;
   }
 }
 
 @layer components {
-  .eyebrow {
-    @apply font-mono text-sm font-bold uppercase tracking-widest;
-  }
   .text-link {
     @apply inline-flex items-center gap-2 font-bold underline-offset-4 hover:text-cobalt hover:underline;
   }
@@ -46,7 +37,7 @@
     @apply inset-[14%];
   }
   .command {
-    @apply absolute z-10 rounded-xl border border-iris/50 bg-[#252443] px-4 py-2 font-mono text-sm font-bold text-paper shadow-lg hover:border-lime hover:text-lime sm:text-lg md:text-base lg:text-xl;
+    @apply absolute z-10 rounded-xl border border-iris/50 bg-[#252443] px-4 py-2 text-sm font-bold text-paper shadow-lg hover:border-lime hover:text-lime sm:text-lg md:text-base lg:text-xl;
   }
   .bg-midnight a:focus-visible {
     @apply outline-lime;

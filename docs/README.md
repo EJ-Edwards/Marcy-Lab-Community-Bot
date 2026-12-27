@@ -16,6 +16,6 @@ Text and link edits work immediately. To add new Tailwind classes, change the pa
 npx tailwindcss@3.4.17 -i input.css -o styles.css --minify --watch
 ```
 
-For example, change `paper` to `#ffffff`, save, then refresh to compare white with cream. Press Ctrl+C to stop the watcher. Don't edit the generated `styles.css` directly.
+For example, change `cobalt` to another hex color, save, then refresh to see the new accent color. Press Ctrl+C to stop the watcher. Don't edit the generated `styles.css` directly.
 
-The logo comes from the [Marcy Lab Community Bot project](https://github.com/EJ-Edwards/Marcy-Lab-Community-Bot). DM Sans and DM Serif Display are bundled with their licenses in `assets`.
+The logo comes from the [Marcy Lab Community Bot project](https://github.com/EJ-Edwards/Marcy-Lab-Community-Bot). DM Sans is bundled with its license in `assets`.

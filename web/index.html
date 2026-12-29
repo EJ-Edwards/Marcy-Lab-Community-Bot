@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en" class="motion-safe:scroll-smooth">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EJ — Marcy Community Bot</title>
+  <meta name="description"
+    content="Meet EJ, the Marcy Lab fellow behind Marcy Community Bot, and learn how to play NetNaval and Tic-Tac-Toe on Discord.">
+  <link rel="icon" href="assets/bot.webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body id="top" class="bg-paper font-sans text-ink antialiased">
+  <svg aria-hidden="true" class="absolute size-0" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="spark" viewBox="0 0 40 40">
+      <path fill="currentColor" d="M20 0 25 15 40 20 25 25 20 40 15 25 0 20 15 15Z" />
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2.3" />
+    </symbol>
+  </svg>
+
+  <header class="bg-midnight text-paper">
+    <div class="page-width flex items-center justify-between border-b border-white/15 py-5 sm:py-6">
+      <a href="#top" class="flex items-center gap-3 text-xl font-extrabold" aria-label="Marcy Bot home">
+        <img src="assets/bot.webp" alt="" width="44" height="44" class="size-9 rounded-full sm:size-11">
+        <span class="hidden sm:inline">Marcy Bot</span>
+      </a>
+      <nav aria-label="Main" class="flex items-center gap-4 text-sm font-semibold sm:gap-9 sm:text-base">
+        <a href="#games" class="hover:text-lime">Games</a>
+        <a href="#about" class="hover:text-lime">About me</a>
+        <a href="#credits" class="hover:text-lime">Credits</a>
+        <a href="#support" class="hover:text-lime">Support</a>
+        <a href="https://github.com/EJ-Edwards/Marcy-Lab-Community-Bot"
+          class="hidden items-center gap-2 hover:text-lime sm:flex">
+          GitHub <svg aria-hidden="true" class="size-5">
+            <use href="#arrow" />
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- The bot -->
+    <section class="bg-midnight text-paper">
+      <div class="page-width grid items-center gap-8 py-12 md:grid-cols-[1.26fr_1fr] md:py-16 lg:py-20">
+        <div>
+          <h1
+            class="text-[clamp(2.2rem,10vw,5rem)] font-extrabold leading-[1.02] tracking-[-0.055em] md:text-[min(6.2vw,4.95rem)]">
+            <span class="block text-[1.18em]">Marcy</span>
+            <span class="text-iris">Community Bot</span>
+          </h1>
+          <p class="mt-6 max-w-md text-lg text-lilac sm:text-xl lg:text-2xl">
+            Play NetNaval or Tic-Tac-Toe with other Marcy fellows right in Discord.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 font-bold lg:text-lg">
+            <a href="#games"
+              class="inline-flex items-center gap-3 rounded-full bg-lime px-5 py-4 text-midnight hover:bg-paper sm:px-7">
+              See the games
+              <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                fill="none">
+                <path d="M12 3v18m-7-7 7 7 7-7" />
+              </svg>
+            </a>
+            <a href="#about" class="underline decoration-iris decoration-2 underline-offset-8 hover:text-lime">Meet
+              EJ</a>
+          </div>
+        </div>
+
+        <div class="orbit">
+          <img src="assets/bot.webp" alt="Marcy Community Bot logo" width="1024" height="1024"
+            class="absolute left-[21%] top-[21%] z-10 w-[58%] rounded-full">
+          <svg aria-hidden="true" viewBox="0 0 40 40" class="absolute left-[5%] top-[21%] z-10 w-[9%] text-lime">
+            <use href="#spark" />
+          </svg>
+          <svg aria-hidden="true" viewBox="0 0 40 40" class="absolute bottom-[30%] right-[3%] z-10 w-[11%] text-lime">
+            <use href="#spark" />
+          </svg>
+          <svg aria-hidden="true" viewBox="0 0 40 40" class="absolute bottom-[11%] left-[20%] z-10 w-[6%]">
+            <use href="#spark" />
+          </svg>
+          <svg aria-hidden="true" viewBox="0 0 40 40" class="absolute right-[25%] top-[5%] z-10 w-[6%] text-iris">
+            <use href="#spark" />
+          </svg>
+          <a href="#tic-tac-toe" class="command right-[1%] top-[18%]">!ttt solo</a>
+          <a href="#netnaval" class="command bottom-[24%] left-[1%]">!netnaval</a>
+        </div>
+      </div>
+    </section>
+    <!-- Games -->
+    <section id="games" class="border-y border-ink bg-lilac py-16 sm:py-20">
+      <div class="page-width">
+        <h2 class="text-4xl font-extrabold tracking-[-0.045em] sm:text-5xl">Pick a game.</h2>
+        <p class="mt-4 max-w-2xl text-lg font-medium">
+          Type a command in a Discord channel where Marcy Community Bot is active.
+          To challenge a friend, replace <strong>@user</strong> with their Discord mention.
+        </p>
+        <div class="mt-9 grid gap-6 md:grid-cols-2">
+          <article id="netnaval"
+            class="scroll-mt-10 rounded-2xl border-2 border-ink bg-paper p-6 target:border-cobalt lg:p-9">
+            <h3 class="flex items-center gap-4 text-2xl font-extrabold">
+              <svg aria-hidden="true" viewBox="0 0 40 40" class="size-10 fill-none stroke-cobalt stroke-[2.5]">
+                <path
+                  d="M4 20 20 15l16 5-6 10H10zM10 18V9h20v9M16 9V4h8v5M20 16v14M2 34q5 5 9 0 5 5 9 0 5 5 9 0 5 5 9 0" />
+              </svg>
+              NetNaval
+            </h3>
+            <p class="mt-5 text-lg">Hide your ships, then call out coordinates to sink your opponent’s fleet.</p>
+            <dl class="mt-6 space-y-3 border-t border-ink/20 pt-5 text-sm lg:text-base">
+              <div class="flex flex-wrap justify-between gap-1">
+                <dt>See commands</dt>
+                <dd><code>!netnaval</code></dd>
+              </div>
+              <div class="flex flex-wrap justify-between gap-1">
+                <dt>Play solo</dt>
+                <dd><code>!start</code></dd>
+              </div>
+              <div class="flex flex-wrap justify-between gap-1">
+                <dt>Play a friend</dt>
+                <dd><code>!challenge @user</code></dd>
+              </div>
+            </dl>
+          </article>
+          <article id="tic-tac-toe"
+            class="scroll-mt-10 rounded-2xl border-2 border-ink bg-paper p-6 target:border-cobalt lg:p-9">
+            <h3 class="flex items-center gap-4 text-2xl font-extrabold">
+              <svg aria-hidden="true" viewBox="0 0 40 40" class="size-10 fill-none stroke-cobalt stroke-[2.5]">
+                <path d="M13 1v38M27 1v38M1 13h38M1 27h38M2 2l8 8M2 10l8-8M30 30l8 8M30 38l8-8" />
+                <circle cx="20" cy="20" r="4" />
+              </svg>
+              Tic-Tac-Toe
+            </h3>
+            <p class="mt-5 text-lg">You’re X. Get three in a row before O does. Try <code>!move 2 2</code> to take the
+              center.</p>
+            <dl class="mt-6 space-y-3 border-t border-ink/20 pt-5 text-sm lg:text-base">
+              <div class="flex flex-wrap justify-between gap-1">
+                <dt>See commands</dt>
+                <dd><code>!ttt</code></dd>
+              </div>
+              <div class="flex flex-wrap justify-between gap-1">
+                <dt>Play solo</dt>
+                <dd><code>!ttt solo</code></dd>
+              </div>
+              <div class="flex flex-wrap justify-between gap-1">
+                <dt>Play a friend</dt>
+                <dd><code>!ttt challenge @user</code></dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About me -->
+    <section id="about" class="page-width grid items-center gap-10 py-16 md:grid-cols-[1.3fr_1fr] md:gap-16 md:py-24">
+      <div>
+        <h2 class="text-5xl font-extrabold tracking-[-0.045em] sm:text-6xl lg:text-7xl">
+          Hey, I’m <span class="text-cobalt">EJ.</span>
+        </h2>
+        <p class="mt-6 max-w-[27em] text-lg font-medium leading-relaxed lg:text-[1.43rem]">
+          I’m a software engineering fellow at Marcy Lab, Fall 2026.
+          I built the Marcy Community Bot so we could play games together without leaving Discord.
+        </p>
+        <a href="https://github.com/EJ-Edwards" class="text-link mt-7 text-lg">
+          My GitHub <svg aria-hidden="true" class="size-5">
+            <use href="#arrow" />
+          </svg>
+        </a>
+      </div>
+      <div class="rounded-2xl border-2 border-ink bg-lilac p-6 lg:p-9">
+        <div class="relative mb-7 text-cobalt">
+          <img src="assets/bot.webp" alt="" width="1024" height="1024" class="mx-auto w-[42%] rounded-full">
+          <svg aria-hidden="true" viewBox="0 0 40 40" class="absolute left-[6%] top-[18%] w-[13%]">
+            <use href="#spark" />
+          </svg>
+          <svg aria-hidden="true" viewBox="0 0 40 40" class="absolute bottom-[12%] right-[10%] w-[10%]">
+            <use href="#spark" />
+          </svg>
+        </div>
+        <a class="flex items-center justify-between gap-2 border-t border-ink/25 pt-5 text-xl font-extrabold hover:text-cobalt"
+          href="https://github.com/EJ-Edwards/Marcy-Lab-Community-Bot">
+          Marcy Community Bot <svg aria-hidden="true" class="size-6 shrink-0">
+            <use href="#arrow" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Credits -->
+    <section id="credits" class="page-width grid gap-8 border-t border-ink/20 py-16 md:grid-cols-[2fr_3fr]">
+      <div>
+        <h2 class="text-4xl font-extrabold tracking-[-0.045em] sm:text-5xl">Credits.</h2>
+        <a class="text-link mt-6 text-cobalt" href="https://github.com/EJ-Edwards/Marcy-Lab-Community-Bot">
+          View the source
+          <svg aria-hidden="true" class="size-5">
+            <use href="#arrow" />
+          </svg>
+        </a>
+      </div>
+      <dl class="divide-y divide-ink/20 text-lg">
+        <div class="flex flex-wrap justify-between gap-2 py-4">
+          <dt>Bot &amp; games</dt>
+          <dd><a class="text-link" href="https://github.com/EJ-Edwards">EJ</a></dd>
+        </div>
+        <div class="flex flex-wrap justify-between gap-2 py-4">
+          <dt>Bot tools</dt>
+          <dd><a class="text-link" href="https://www.python.org/">Python</a> + <a class="text-link"
+              href="https://discordpy.readthedocs.io/">discord.py</a></dd>
+        </div>
+        <div class="flex flex-wrap justify-between gap-2 py-4">
+          <dt>Website</dt>
+          <dd>HTML + <a class="text-link" href="https://tailwindcss.com/">Tailwind CSS</a></dd>
+        </div>
+        <div class="flex flex-wrap justify-between gap-2 py-4">
+          <dt>Typeface</dt>
+          <dd><a class="text-link" href="https://fonts.google.com/specimen/DM+Sans">DM Sans</a></dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+
+  <!-- Support / Feedback -->
+  <section id="support" class="support">
+    <div class="page-width support-grid">
+
+      <div class="support-intro">
+        <p class="support-eyebrow">Marcy Community Bot</p>
+
+        <h2 class="support-title">We're listening.</h2>
+
+        <p class="support-lead">
+          Have feedback, found a bug, or have an idea to make the
+          community bot better? Send us a message.
+        </p>
+
+        <a class="support-discord" href="https://discord.gg/tfUajvGZSa" target="_blank"
+          rel="noopener noreferrer">
+          <svg aria-hidden="true" class="support-discord-icon" viewBox="0 0 127.14 96.36">
+            <path
+              d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z" />
+          </svg>
+          <span class="support-discord-text">
+            <strong>Join the Discord</strong>
+            <span>F26 fellows only</span>
+          </span>
+          <svg aria-hidden="true" class="support-discord-arrow" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2" fill="none">
+            <path d="M5 19 19 5M5 5h14v14" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Feedback form -->
+      <form id="support-form" class="support-card">
+
+        <div class="support-card-head">
+          <h3>Send a message.</h3>
+          <p>
+            Fill out the form below. We'll receive your submission
+            through our support system.
+          </p>
+        </div>
+
+        <div class="support-fields">
+
+          <div class="field">
+            <label for="support-name">Your name</label>
+            <input id="support-name" name="name" type="text" placeholder="Enter your name"
+              autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="support-email">Email address</label>
+            <input id="support-email" name="email" type="email" placeholder="you@example.com"
+              autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="support-subject">Subject</label>
+            <input id="support-subject" name="subject" type="text"
+              placeholder="What would you like to tell us?" required maxlength="150" />
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="support-description">Message</label>
+              <span class="field-hint">Be as detailed as possible</span>
+            </div>
+            <textarea id="support-description" name="description" rows="5"
+              placeholder="Describe your feedback, issue, or suggestion..." required
+              maxlength="3000"></textarea>
+          </div>
+
+          <button id="support-submit" type="submit" class="support-submit">
+            Submit message
+            <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+              <path d="M5 19 19 5M5 5h14v14" />
+            </svg>
+          </button>
+
+          <p id="support-status" role="status" aria-live="polite" class="support-status"></p>
+
+          <p class="support-fine">
+            Your submission will be processed by the Marcy Community
+            Bot support service.
+          </p>
+
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+
+  <footer class="page-width flex items-center justify-between border-t border-ink/20 py-7">
+    <p class="text-sm font-semibold">Marcy Community Bot</p>
+    <a class="text-link text-sm" href="#top">Back to top <svg aria-hidden="true" class="size-4 -rotate-45">
+        <use href="#arrow" />
+      </svg></a>
+  </footer>
+
+  <script>
+    const supportForm = document.getElementById("support-form");
+    const supportStatus = document.getElementById("support-status");
+    const supportSubmit = document.getElementById("support-submit");
+
+    supportForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      supportSubmit.disabled = true;
+      supportStatus.className = "support-status";
+      supportStatus.textContent = "Sending…";
+
+      try {
+        const response = await fetch("/api/tickets", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "support",
+            ...Object.fromEntries(new FormData(supportForm)),
+          }),
+        });
+
+        if (!response.ok) {
+          throw new Error("Ticket request failed");
+        }
+
+        supportStatus.classList.add("is-success");
+        supportStatus.textContent = "Thanks! Your message was sent.";
+        supportForm.reset();
+      } catch {
+        supportStatus.classList.add("is-error");
+        supportStatus.textContent =
+          "Something went wrong. Please try again.";
+      } finally {
+        supportSubmit.disabled = false;
+      }
+    });
+  </script>
+</body>
+
+</html>

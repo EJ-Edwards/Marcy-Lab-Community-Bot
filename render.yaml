@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: marcy-ticket-api
+    runtime: go
+    rootDir: web/ticket-system
+    buildCommand: go build -o ticket-api .
+    startCommand: ./ticket-api
+    envVars:
+      - key: SLACK_BOT_TOKEN
+        sync: false
+      - key: SLACK_CHANNEL_ID
+        sync: false
+
+  - type: web
+    name: marcy-community-web
+    runtime: node
+    rootDir: web
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: GO_SERVICE_URL
+        sync: false

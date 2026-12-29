@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("./assets/dm-sans.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@layer base {
+  p {
+    @apply text-pretty;
+  }
+  a:focus-visible {
+    @apply rounded-sm outline outline-2 outline-offset-4 outline-cobalt;
+  }
+  code {
+    @apply select-all whitespace-nowrap rounded bg-lilac/60 px-1.5 py-0.5 font-sans text-[0.94em] font-semibold;
+  }
+}
+
+@layer components {
+  .text-link {
+    @apply inline-flex items-center gap-2 font-bold underline-offset-4 hover:text-cobalt hover:underline;
+  }
+  .page-width {
+    @apply mx-auto w-[88%] max-w-[1100px];
+  }
+  .orbit {
+    @apply relative mx-auto aspect-square w-full max-w-[460px];
+    background: radial-gradient(circle, #46436a 1px, transparent 1.5px) center / 5% 5%;
+  }
+  .orbit::before, .orbit::after {
+    content: "";
+    @apply absolute inset-[6%] rounded-full border border-iris/30 bg-midnight/50;
+  }
+  .orbit::after {
+    @apply inset-[14%];
+  }
+  .command {
+    @apply absolute z-10 rounded-xl border border-iris/50 bg-[#252443] px-4 py-2 text-sm font-bold text-paper shadow-lg hover:border-lime hover:text-lime sm:text-lg md:text-base lg:text-xl;
+  }
+  .bg-midnight a:focus-visible {
+    @apply outline-lime;
+  }
+}
+
+@layer components {
+  /* Support / feedback section */
+  .support {
+    background: #e4deff;
+    border-top: 2px solid #191934;
+    border-bottom: 2px solid #191934;
+    padding: 4.5rem 0;
+  }
+  @media (min-width: 768px) {
+    .support { padding: 6rem 0; }
+  }
+  .support-grid {
+    display: grid;
+    gap: 3rem;
+  }
+  @media (min-width: 920px) {
+    .support-grid {
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+      align-items: start;
+    }
+  }
+  .support-eyebrow {
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #4941ee;
+  }
+  .support-title {
+    font-size: clamp(2.6rem, 6vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  .support-lead {
+    margin-top: 1.5rem;
+    max-width: 26rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(25, 25, 52, 0.65);
+  }
+  .support-discord {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 26rem;
+    margin-top: 2.25rem;
+    padding: 1.1rem 1.25rem;
+    background: #fff;
+    border: 2px solid #191934;
+    border-radius: 1rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .support-discord:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -8px rgba(16, 16, 35, 0.25);
+  }
+  .support-discord:focus-visible {
+    outline: 2px solid #4941ee;
+    outline-offset: 3px;
+  }
+  .support-discord-icon {
+    width: 2.25rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+    fill: #4941ee;
+  }
+  .support-discord-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .support-discord-text strong { font-size: 1.05rem; font-weight: 800; }
+  .support-discord-text span { font-size: 0.85rem; color: rgba(25, 25, 52, 0.55); }
+  .support-discord-arrow {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-left: auto;
+    color: #4941ee;
+  }
+  .support-card {
+    padding: 1.75rem;
+    background: #fff;
+    border: 2px solid #191934;
+    border-radius: 1rem;
+  }
+  @media (min-width: 640px) {
+    .support-card { padding: 2.25rem; }
+  }
+  .support-card-head h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .support-card-head p {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(25, 25, 52, 0.6);
+  }
+  .support-fields {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+  .field label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .field-label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .field-label-row label { margin-bottom: 0; }
+  .field-hint { font-size: 0.75rem; color: rgba(25, 25, 52, 0.4); }
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font: inherit;
+    font-size: 0.95rem;
+    color: #191934;
+    background: #fff;
+    border: 1px solid rgba(25, 25, 52, 0.18);
+    border-radius: 0.6rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder { color: rgba(25, 25, 52, 0.35); }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: #4941ee;
+    box-shadow: 0 0 0 3px rgba(73, 65, 238, 0.15);
+  }
+  .field textarea {
+    min-height: 8rem;
+    line-height: 1.6;
+    resize: vertical;
+  }
+  .support-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    background: #101023;
+    border-radius: 0.6rem;
+    transition: background 0.15s ease, opacity 0.15s ease;
+  }
+  .support-submit:hover:not(:disabled) { background: #4941ee; }
+  .support-submit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .support-submit svg { width: 1rem; height: 1rem; }
+  .support-status {
+    min-height: 1.4em;
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .support-status:empty { display: none; }
+  .support-status.is-success { color: #2f6b3a; }
+  .support-status.is-error { color: #b42318; }
+  .support-fine {
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-align: center;
+    color: rgba(25, 25, 52, 0.45);
+  }
+}

@@ -8,8 +8,6 @@ LINES = (
 
 
 class TicTacToeSolo:
-    """Player (X) vs the bot (O)."""
-
     def __init__(self, player_id):
         self.player_id = player_id
         self.board = [[" " for _ in range(3)] for _ in range(3)]
@@ -37,7 +35,6 @@ class TicTacToeSolo:
         return None
 
     def bot_move(self):
-        """Bot plays O: win if possible, otherwise block, then center, then random."""
         empty = [(r, c) for r in range(3) for c in range(3) if self.board[r][c] == " "]
         if not empty:
             return None

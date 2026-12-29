@@ -6,8 +6,6 @@ LINES = (
 
 
 class TicTacToeMultiplayer:
-    """Two players: x_id plays X and goes first, o_id plays O."""
-
     def __init__(self, x_id, o_id):
         self.players = {"X": x_id, "O": o_id}
         self.turn = "X"

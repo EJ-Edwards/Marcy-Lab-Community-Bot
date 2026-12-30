@@ -40,9 +40,11 @@ func createTicket(w http.ResponseWriter, r *http.Request) {
 	// This goroutine sends a notification to Slack
 	go notifySlack(ticket)
 
+	// This sets the response headers and status code
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
 
+	// This sends the response
 	json.NewEncoder(w).Encode(map[string]string{
 		"message": "Ticket received successfully",
 	})
@@ -57,6 +59,7 @@ func notifySlack(ticket Ticket) {
 		return
 	}
 
+	// This formats the sender's name for the Slack message
 	from := ticket.Name
 	if ticket.Email != "" {
 		from = fmt.Sprintf("%s (%s)", ticket.Name, ticket.Email)
@@ -97,6 +100,7 @@ func notifySlack(ticket Ticket) {
 	}
 	defer resp.Body.Close()
 
+	// This decodes the response from the Slack API
 	var result struct {
 		OK    bool   `json:"ok"`
 		Error string `json:"error"`

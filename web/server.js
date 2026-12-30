@@ -1,3 +1,4 @@
+// This is a simple Node.js server that proxies requests to the Go service
 require("dotenv").config();
 
 const express = require("express");
@@ -7,8 +8,10 @@ const app = express();
 app.use(express.json());
 app.use(express.static("."));
 
+// Get the Go service URL from environment variables
 const GO_SERVICE_URL = process.env.GO_SERVICE_URL;
 
+// Handle ticket creation requests
 app.post("/api/tickets", async (req, res) => {
   try {
     const { name, email, subject, description } = req.body;
@@ -19,6 +22,7 @@ app.post("/api/tickets", async (req, res) => {
       });
     }
 
+    // Forward the request to the Go service
     const response = await fetch(`${GO_SERVICE_URL}/api/tickets`, {
       method: "POST",
       headers: {
@@ -33,6 +37,7 @@ app.post("/api/tickets", async (req, res) => {
       signal: AbortSignal.timeout(5000)
     });
 
+    // Parse the response from the Go service
     const result = await response.json();
 
     if (!response.ok) {
@@ -50,6 +55,7 @@ app.post("/api/tickets", async (req, res) => {
   }
 });
 
+// Start the server
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {

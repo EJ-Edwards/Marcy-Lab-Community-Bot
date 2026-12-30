@@ -1,3 +1,4 @@
+// This is the Go module for the ticket system
 module ticket-system
 
 go 1.24

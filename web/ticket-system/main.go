@@ -1,5 +1,6 @@
 package main
 
+// The import statements import the necessary packages for the application
 import (
 	"bytes"
 	"encoding/json"
@@ -11,6 +12,7 @@ import (
 	"github.com/go-chi/chi/v5"
 )
 
+// The Ticket struct defines the structure of a ticket
 type Ticket struct {
 	Type        string `json:"type"`
 	Name        string `json:"name"`
@@ -19,19 +21,23 @@ type Ticket struct {
 	Description string `json:"description"`
 }
 
+// The createTicket function handles the creation of a new ticket
 func createTicket(w http.ResponseWriter, r *http.Request) {
 	var ticket Ticket
 
+	// These if statements check if the request is valid
 	if err := json.NewDecoder(r.Body).Decode(&ticket); err != nil {
 		http.Error(w, "Invalid request", http.StatusBadRequest)
 		return
 	}
 
+	// These if statements check if the required fields are present
 	if ticket.Subject == "" || ticket.Description == "" {
 		http.Error(w, "Missing required fields", http.StatusBadRequest)
 		return
 	}
 
+	// This goroutine sends a notification to Slack
 	go notifySlack(ticket)
 
 	w.Header().Set("Content-Type", "application/json")
@@ -42,6 +48,7 @@ func createTicket(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+// The notifySlack function sends a notification to Slack
 func notifySlack(ticket Ticket) {
 	token := os.Getenv("SLACK_BOT_TOKEN")
 	channel := os.Getenv("SLACK_CHANNEL_ID")
@@ -58,11 +65,13 @@ func notifySlack(ticket Ticket) {
 		from = "Anonymous"
 	}
 
+	// This formats the message to be sent to Slack
 	text := fmt.Sprintf(
 		"*New %s ticket*\n*From:* %s\n*Subject:* %s\n\n%s",
 		ticket.Type, from, ticket.Subject, ticket.Description,
 	)
 
+	// This creates the payload for the Slack API
 	payload, err := json.Marshal(map[string]string{
 		"channel": channel,
 		"text":    text,
@@ -72,6 +81,7 @@ func notifySlack(ticket Ticket) {
 		return
 	}
 
+	// This creates the request to the Slack API
 	req, err := http.NewRequest(http.MethodPost, "https://slack.com/api/chat.postMessage", bytes.NewReader(payload))
 	if err != nil {
 		log.Printf("slack notify: request error: %v", err)
@@ -100,6 +110,7 @@ func notifySlack(ticket Ticket) {
 	}
 }
 
+// The main function sets up the router and starts the server
 func main() {
 	router := chi.NewRouter()
 

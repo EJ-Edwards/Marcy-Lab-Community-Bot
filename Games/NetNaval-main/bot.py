@@ -1,7 +1,6 @@
 import random
 from datetime import datetime, timedelta, timezone
 
-import aiohttp
 import discord
 from discord.ext import commands, tasks
 
@@ -155,23 +154,9 @@ class NetNaval(commands.Cog):
     async def credits(self, ctx):
         await ctx.send(
             "🚢 **NetNaval**\n"
-            "Developed by **EJ**\n"
-            "Documentation: https://ej-edwards.github.io/NetNaval/\n"
-            "Thanks for playing!"
+            "Creator: EJ\n"
+            "Website: https://marcy-lab-community-bot.onrender.com"
         )
-
-    @commands.command()
-    async def ping(self, ctx):
-        api_url = "https://netnaval.onrender.com"
-        try:
-            async with aiohttp.ClientSession() as session:
-                async with session.get(api_url, timeout=10) as resp:
-                    if resp.status == 200:
-                        await ctx.send("✅ API is awake and ready!")
-                    else:
-                        await ctx.send(f"⚠️ API responded with status {resp.status}.")
-        except Exception as e:
-            await ctx.send(f"❌ Could not reach the API: {e}")
 
     # ------------------------------------------------------------------
     # Solo mode
@@ -205,7 +190,7 @@ class NetNaval(commands.Cog):
         )
         embed.add_field(
             name="Other",
-            value="`!ping` - Check if the API is awake\n`!credits` - About NetNaval",
+            value="`!credits` - About NetNaval",
             inline=False,
         )
         embed.set_footer(text=f"NetNaval build: {VERSION}")

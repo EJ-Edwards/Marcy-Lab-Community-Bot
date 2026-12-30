@@ -148,17 +148,6 @@ class NetNaval(commands.Cog):
             raise error
 
     # ------------------------------------------------------------------
-    # Misc
-    # ------------------------------------------------------------------
-    @commands.command()
-    async def credits(self, ctx):
-        await ctx.send(
-            "🚢 **NetNaval**\n"
-            "Creator: EJ\n"
-            "Website: https://marcy-lab-community-bot.onrender.com"
-        )
-
-    # ------------------------------------------------------------------
     # Solo mode
     # ------------------------------------------------------------------
     @commands.command(name="netnaval")
@@ -190,7 +179,7 @@ class NetNaval(commands.Cog):
         )
         embed.add_field(
             name="Other",
-            value="`!credits` - About NetNaval",
+            value="Use `!credits` for bot-wide information",
             inline=False,
         )
         embed.set_footer(text=f"NetNaval build: {VERSION}")
